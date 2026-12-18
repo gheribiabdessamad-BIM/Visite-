@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101820"><title>LABO TALEB | Visite immersive</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div class="app">
+<header class="header">
+  <a class="identity" href="#"><span class="monogram">LT</span><span><b>LABO TALEB</b><small>ESPACE PROFESSIONNEL · VISITE 3D</small></span></a>
+  <div class="header-center"><span class="status-dot"></span> VISITE VIRTUELLE <i></i> REZ-DE-CHAUSSÉE</div>
+  <div class="header-actions"><button id="tourBtn" class="btn gold">▶ Visite guidée</button><button id="fullscreenBtn" class="icon-btn" title="Plein écran">⛶</button></div>
+</header>
+<main class="main">
+  <div id="viewport"></div>
+  <div class="scene-top"><span class="pill">MODÈLE 3D</span><span id="sceneCaption">Vue générale · Faites glisser pour explorer</span></div>
+  <div class="scene-controls"><button id="orbitBtn" class="mode active">Vue libre</button><button id="walkBtn" class="mode">Se déplacer</button><button id="topBtn" class="mode">Vue plan</button></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="side-head"><div><small>EXPLORER LE PROJET</small><h1>Les espaces</h1></div><button id="hideSide" class="close-side">×</button></div>
+    <div class="space-list" id="spaceList"></div>
+    <div class="selected-card"><span class="eyebrow">ESPACE SÉLECTIONNÉ</span><h2 id="roomName">Accueil</h2><p id="roomDescription">Zone d’accueil et d’attente.</p><div class="room-meta"><span>⌖</span><span id="roomArea">Surface indicative</span></div><button id="goRoom" class="btn outline">Voir cet espace <span>↗</span></button></div>
+    <div class="side-footer">Maquette de présentation · Cotes à confirmer</div>
+  </aside>
+  <button id="showSide" class="show-side">☰ Espaces</button>
+  <div class="walk-hint" id="walkHint">Cliquez dans la scène pour activer la visite · ZQSD / flèches pour avancer · Souris pour regarder · Échap pour sortir</div>
+  <div class="bottom-left"><span class="key">DRAG</span> Rotation <span class="key">SCROLL</span> Zoom <span class="key">C</span> Plafond</div>
+  <div class="bottom-right">CONCEPTION 3D INDICATIVE</div>
+  <div class="plan-overlay" id="planOverlay"><div class="plan-window"><button id="closePlan">×</button><h3>Plan architectural de référence</h3><img src="assets/plan-original.jpg" alt="Plan fourni"><p>Le plan photographié sert de base de lecture. Les dimensions non cotées et certains détails restent à confirmer avec le fichier Revit.</p></div></div>
+  <div class="loading" id="loading"><div class="loader"></div><b>Préparation de la visite</b><small>Chargement de l'environnement 3D…</small></div>
+</main>
+<footer><span>LABO TALEB <i>·</i> Présentation virtuelle</span><span>Une expérience immersive sur ordinateur, tablette et mobile</span></footer>
+</div>
+<script type="module" src="app.js"></script>
+</body></html>
