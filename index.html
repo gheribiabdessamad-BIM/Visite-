@@ -1,36 +1,77 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101820"><title>LABO TALEB | Visite immersive</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#221f1c">
+<title>Appartement F4 · Visite virtuelle</title>
 <link rel="stylesheet" href="style.css">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
 <body>
-<div class="app">
-<header class="header">
-  <a class="identity" href="#"><span class="monogram">LT</span><span><b>LABO TALEB</b><small>ESPACE PROFESSIONNEL · VISITE 3D</small></span></a>
-  <div class="header-center"><span class="status-dot"></span> VISITE VIRTUELLE <i></i> REZ-DE-CHAUSSÉE</div>
-  <div class="header-actions"><button id="tourBtn" class="btn gold">▶ Visite guidée</button><button id="fullscreenBtn" class="icon-btn" title="Plein écran">⛶</button></div>
+<canvas id="scene"></canvas>
+
+<header id="top">
+  <div class="brand"><small>Résidence · F4</small><h1>Visite virtuelle</h1></div>
+  <div class="actions">
+    <div class="seg" id="tod"><button data-t="0" class="on">Jour</button><button data-t="1">Nuit</button></div>
+    <button id="bPlan">Plan</button>
+  </div>
 </header>
-<main class="main">
-  <div id="viewport"></div>
-  <div class="scene-top"><span class="pill">MODÈLE 3D</span><span id="sceneCaption">Vue générale · Faites glisser pour explorer</span></div>
-  <div class="scene-controls"><button id="orbitBtn" class="mode active">Vue libre</button><button id="walkBtn" class="mode">Se déplacer</button><button id="topBtn" class="mode">Vue plan</button></div>
-  <aside class="sidebar" id="sidebar">
-    <div class="side-head"><div><small>EXPLORER LE PROJET</small><h1>Les espaces</h1></div><button id="hideSide" class="close-side">×</button></div>
-    <div class="space-list" id="spaceList"></div>
-    <div class="selected-card"><span class="eyebrow">ESPACE SÉLECTIONNÉ</span><h2 id="roomName">Accueil</h2><p id="roomDescription">Zone d’accueil et d’attente.</p><div class="room-meta"><span>⌖</span><span id="roomArea">Surface indicative</span></div><button id="goRoom" class="btn outline">Voir cet espace <span>↗</span></button></div>
-    <div class="side-footer">Maquette de présentation · Cotes à confirmer</div>
-  </aside>
-  <button id="showSide" class="show-side">☰ Espaces</button>
-  <div class="walk-hint" id="walkHint">Cliquez dans la scène pour activer la visite · ZQSD / flèches pour avancer · Souris pour regarder · Échap pour sortir</div>
-  <div class="bottom-left"><span class="key">DRAG</span> Rotation <span class="key">SCROLL</span> Zoom <span class="key">C</span> Plafond</div>
-  <div class="bottom-right">CONCEPTION 3D INDICATIVE</div>
-  <div class="plan-overlay" id="planOverlay"><div class="plan-window"><button id="closePlan">×</button><h3>Plan architectural de référence</h3><img src="assets/plan-original.jpg" alt="Plan fourni"><p>Le plan photographié sert de base de lecture. Les dimensions non cotées et certains détails restent à confirmer avec le fichier Revit.</p></div></div>
-  <div class="loading" id="loading"><div class="loader"></div><b>Préparation de la visite</b><small>Chargement de l'environnement 3D…</small></div>
-</main>
-<footer><span>LABO TALEB <i>·</i> Présentation virtuelle</span><span>Une expérience immersive sur ordinateur, tablette et mobile</span></footer>
+
+<div id="hint">Cliquez pour regarder · ZQSD / WASD pour marcher · H pour masquer les commandes</div>
+
+<div id="hud">
+  <span id="roomName">Hall</span>
+  <button id="bPause" hidden>Pause</button>
+  <button id="bEnd" hidden>Terminer la visite</button>
+  <span id="fps" hidden></span>
 </div>
-<script type="module" src="app.js"></script>
-</body></html>
+<button id="bDoor" hidden>Ouvrir la porte <kbd>Entrée</kbd></button>
+
+<aside id="planPanel" class="panel" hidden>
+  <div class="ph"><div><small>Résidence F4</small><h2>Plan</h2></div><button class="x" data-close="planPanel">✕</button></div>
+  <p class="sub">Choisissez une pièce à explorer. Le repère indique votre position et votre regard.</p>
+  <div id="planBox"><img id="planImg" alt="Plan de l’appartement"><div id="marker"><i></i></div></div>
+  <div id="roomList"></div>
+  <p class="foot">Plan d’origine · 83,65 m²</p>
+</aside>
+
+<aside id="infoPanel" class="panel" hidden>
+  <div class="ph"><div><small>Résidence F4</small><h2>Commandes et réglages</h2></div><button class="x" data-close="infoPanel">✕</button></div>
+  <p class="sub">3 chambres · séjour · cuisine · SDB · WC · 83,65 m²</p>
+  <h3>Qualité graphique</h3>
+  <div class="seg" id="quality"><button data-q="1" class="on">Ultra · 100 %</button><button data-q=".85">Haute · 85 %</button><button data-q=".7">Moyenne · 70 %</button><button data-q=".55">Basse · 55 %</button></div>
+  <label class="row">Exposition <output id="evOut">0,0 EV</output><input type="range" id="ev" min="-2" max="2" step=".1" value="0"></label>
+  <label class="chk"><input type="checkbox" id="oWide"> Grand angle · 90°</label>
+  <label class="chk"><input type="checkbox" id="oSteady"> Caméra stable (sans balancement)</label>
+  <label class="chk"><input type="checkbox" id="oAdapt" checked> Adapter la résolution en mouvement</label>
+  <label class="chk"><input type="checkbox" id="oFps"> Afficher les images par seconde</label>
+  <div class="btns"><button id="bHide">Masquer les commandes · H</button><button id="bReplay">Rejouer l’entrée</button><button id="bTour">Visite guidée</button><button id="bFull">Plein écran</button></div>
+  <h3>Marcher</h3>
+  <p class="keys"><kbd>W</kbd><kbd>Z</kbd> avancer · <kbd>S</kbd> reculer · <kbd>A</kbd><kbd>Q</kbd> à gauche · <kbd>D</kbd> à droite</p>
+  <h3>Regarder</h3>
+  <p class="keys">Cliquez une fois puis bougez la souris. <kbd>Échap</kbd> libère le curseur. Les flèches tournent aussi la vue.</p>
+  <h3>Portes et lumière</h3>
+  <p class="keys"><kbd>Entrée</kbd> ouvre ou ferme la porte la plus proche · <kbd>Espace</kbd> jour / nuit · <kbd>H</kbd> masque ou affiche les commandes.</p>
+  <p class="keys">Sur mobile : glissez pour regarder, utilisez le joystick pour marcher, touchez « Ouvrir » près d’une porte et le soleil ou la lune pour la lumière.</p>
+</aside>
+
+<footer id="bottom"><span>Résidence F4 · 3 chambres · 83,65 m²</span><button id="bInfo" aria-label="Commandes">☰</button></footer>
+
+<div id="mobile">
+  <div id="joy"><div id="knob"></div></div>
+  <button id="bSun" aria-label="Jour ou nuit">☀</button>
+</div>
+
+<div id="loader">
+  <small>Visite virtuelle</small>
+  <h1>Appartement F4</h1>
+  <p id="loadMsg">Préparation de votre visite…</p>
+  <button id="bEnter" hidden>Entrer <kbd>Entrée</kbd></button>
+</div>
+
+<script src="assets/three.min.js"></script>
+<script src="assets/plan.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
