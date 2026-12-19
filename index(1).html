@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#221f1c">
+<title>Appartement F4 · Visite virtuelle</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+<header id="top">
+  <div class="brand"><small>Résidence · F4</small><h1>Visite virtuelle</h1></div>
+  <div class="actions">
+    <div class="seg" id="tod"><button data-t="0" class="on">Jour</button><button data-t="1">Nuit</button></div>
+    <button id="bPlan">Plan</button>
+  </div>
+</header>
+
+<div id="hint">Cliquez pour regarder · ZQSD / WASD pour marcher · H pour masquer les commandes</div>
+
+<div id="hud">
+  <span id="roomName">Hall</span>
+  <button id="bPause" hidden>Pause</button>
+  <button id="bEnd" hidden>Terminer la visite</button>
+  <span id="fps" hidden></span>
+</div>
+<button id="bDoor" hidden>Ouvrir la porte <kbd>Entrée</kbd></button>
+
+<aside id="planPanel" class="panel" hidden>
+  <div class="ph"><div><small>Résidence F4</small><h2>Plan</h2></div><button class="x" data-close="planPanel">✕</button></div>
+  <p class="sub">Choisissez une pièce à explorer. Le repère indique votre position et votre regard.</p>
+  <div id="planBox"><img id="planImg" alt="Plan de l’appartement"><div id="marker"><i></i></div></div>
+  <div id="roomList"></div>
+  <p class="foot">Plan d’origine · 83,65 m²</p>
+</aside>
+
+<aside id="infoPanel" class="panel" hidden>
+  <div class="ph"><div><small>Résidence F4</small><h2>Commandes et réglages</h2></div><button class="x" data-close="infoPanel">✕</button></div>
+  <p class="sub">3 chambres · séjour · cuisine · SDB · WC · 83,65 m²</p>
+  <h3>Qualité graphique</h3>
+  <div class="seg" id="quality"><button data-q="1" class="on">Ultra · 100 %</button><button data-q=".85">Haute · 85 %</button><button data-q=".7">Moyenne · 70 %</button><button data-q=".55">Basse · 55 %</button></div>
+  <label class="row">Exposition <output id="evOut">0,0 EV</output><input type="range" id="ev" min="-2" max="2" step=".1" value="0"></label>
+  <label class="chk"><input type="checkbox" id="oWide"> Grand angle · 90°</label>
+  <label class="chk"><input type="checkbox" id="oSteady"> Caméra stable (sans balancement)</label>
+  <label class="chk"><input type="checkbox" id="oAdapt" checked> Adapter la résolution en mouvement</label>
+  <label class="chk"><input type="checkbox" id="oFps"> Afficher les images par seconde</label>
+  <div class="btns"><button id="bHide">Masquer les commandes · H</button><button id="bReplay">Rejouer l’entrée</button><button id="bTour">Visite guidée</button><button id="bFull">Plein écran</button></div>
+  <h3>Marcher</h3>
+  <p class="keys"><kbd>W</kbd><kbd>Z</kbd> avancer · <kbd>S</kbd> reculer · <kbd>A</kbd><kbd>Q</kbd> à gauche · <kbd>D</kbd> à droite</p>
+  <h3>Regarder</h3>
+  <p class="keys">Cliquez une fois puis bougez la souris. <kbd>Échap</kbd> libère le curseur. Les flèches tournent aussi la vue.</p>
+  <h3>Portes et lumière</h3>
+  <p class="keys"><kbd>Entrée</kbd> ouvre ou ferme la porte la plus proche · <kbd>Espace</kbd> jour / nuit · <kbd>H</kbd> masque ou affiche les commandes.</p>
+  <p class="keys">Sur mobile : glissez pour regarder, utilisez le joystick pour marcher, touchez « Ouvrir » près d’une porte et le soleil ou la lune pour la lumière.</p>
+</aside>
+
+<footer id="bottom"><span>Résidence F4 · 3 chambres · 83,65 m²</span><button id="bInfo" aria-label="Commandes">☰</button></footer>
+
+<div id="mobile">
+  <div id="joy"><div id="knob"></div></div>
+  <button id="bSun" aria-label="Jour ou nuit">☀</button>
+</div>
+
+<div id="loader">
+  <small>Visite virtuelle</small>
+  <h1>Appartement F4</h1>
+  <p id="loadMsg">Préparation de votre visite…</p>
+  <button id="bEnter" hidden>Entrer <kbd>Entrée</kbd></button>
+</div>
+
+<script src="assets/three.min.js"></script>
+<script src="assets/plan.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
